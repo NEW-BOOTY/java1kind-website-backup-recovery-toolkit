@@ -1,0 +1,212 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Website Backup & Recovery{% endblock %} — JAVA1KIND™</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #161b2e;
+  --surface2: #1e2540;
+  --border: #2a3050;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #60a5fa;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 14px; line-height: 1.6;
+  color: var(--text); background: var(--bg);
+}
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: 230px; height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 0; overflow-y: auto;
+  display: flex; flex-direction: column;
+}
+.sidebar .brand {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700; font-size: 15px;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+.sidebar .brand small {
+  display: block; font-weight: 400;
+  font-size: 11px; color: var(--muted);
+  margin-top: 2px; letter-spacing: 0;
+}
+.sidebar nav { flex: 1; padding: 12px 0; }
+.sidebar nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px;
+  color: var(--muted); text-decoration: none;
+  font-size: 13px; transition: background 0.15s;
+}
+.sidebar nav a:hover, .sidebar nav a.active {
+  background: var(--surface2);
+  color: var(--accent);
+}
+.sidebar nav a .icon { font-size: 16px; width: 20px; text-align: center; }
+.sidebar .logout {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+.main { margin-left: 230px; padding: 28px; min-height: 100vh; }
+.page-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 24px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--border);
+}
+.page-header h1 { font-size: 20px; font-weight: 700; color: var(--text); }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text);
+  text-decoration: none; font-size: 13px;
+  cursor: pointer; transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.85; }
+.btn-primary { background: var(--accent); color: #0f1117; border-color: var(--accent); font-weight: 600; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-danger { background: var(--danger); color: #0f1117; border-color: var(--danger); font-weight: 600; }
+.btn-success { background: var(--success); color: #0f1117; border-color: var(--success); font-weight: 600; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 22px; margin-bottom: 20px;
+}
+.stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px; margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; text-align: center;
+}
+.stat-card .value { font-size: 32px; font-weight: 700; color: var(--accent); }
+.stat-card .label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.03em; text-transform: uppercase; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+th { background: var(--surface2); font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(96,165,250,0.04); }
+.badge {
+  display: inline-block; padding: 2px 9px;
+  border-radius: 20px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-green  { background: rgba(74,222,128,0.15); color: var(--success); }
+.badge-yellow { background: rgba(251,191,36,0.15);  color: var(--warning); }
+.badge-red    { background: rgba(248,113,113,0.15); color: var(--danger); }
+.badge-blue   { background: rgba(96,165,250,0.15);  color: var(--accent); }
+.badge-gray   { background: rgba(148,163,184,0.15); color: var(--muted); }
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+.alert-success { background: rgba(74,222,128,0.12); color: var(--success); border: 1px solid rgba(74,222,128,0.3); }
+.alert-error   { background: rgba(248,113,113,0.12); color: var(--danger);  border: 1px solid rgba(248,113,113,0.3); }
+form .field { margin-bottom: 16px; }
+form label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+form input, form select, form textarea {
+  width: 100%; padding: 9px 12px;
+  border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; background: var(--surface2);
+  color: var(--text);
+}
+form input:focus, form select:focus, form textarea:focus {
+  outline: none; border-color: var(--accent);
+}
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px; width: 460px; max-width: 95vw;
+}
+.modal h2 { margin-bottom: 20px; font-size: 16px; color: var(--text); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+/* Toast */
+#toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 12px 18px;
+  font-size: 13px; z-index: 200; display: none; max-width: 400px;
+}
+#toast.show { display: block; }
+#toast.ok   { border-color: var(--success); color: var(--success); }
+#toast.err  { border-color: var(--danger);  color: var(--danger);  }
+</style>
+</head>
+<body>
+
+{% if current_user.is_authenticated %}
+<div class="sidebar">
+  <div class="brand">
+    JAVA1KIND™
+    <small>Website Backup & Recovery</small>
+  </div>
+  <nav>
+    <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if request.endpoint == 'main.dashboard' }}">
+      <span class="icon">🏠</span> Dashboard
+    </a>
+    <a href="{{ url_for('main.sites') }}" class="{{ 'active' if request.endpoint == 'main.sites' }}">
+      <span class="icon">🌐</span> Sites
+    </a>
+    <a href="{{ url_for('main.backups') }}" class="{{ 'active' if request.endpoint == 'main.backups' }}">
+      <span class="icon">💾</span> Backups
+    </a>
+  </nav>
+  <div class="logout">
+    <a href="{{ url_for('auth.logout') }}" class="btn" style="width:100%;justify-content:center;">
+      Logout
+    </a>
+  </div>
+</div>
+{% endif %}
+
+<div class="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<div id="toast"></div>
+
+<script>
+function showToast(msg, ok) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show ' + (ok ? 'ok' : 'err');
+  setTimeout(() => { t.className = ''; }, 4000);
+}
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+// Close modal on overlay click
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('open');
+  }
+});
+</script>
+
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+</body>
+</html>

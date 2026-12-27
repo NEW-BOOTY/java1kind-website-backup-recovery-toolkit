@@ -1,0 +1,136 @@
+{
+  "remote": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY",
+  "files": [
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/CHANGELOG.md",
+      "listed_size": 507,
+      "written_size": 507
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/INSTALL.md",
+      "listed_size": 542,
+      "written_size": 542
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/LICENSE.md",
+      "listed_size": 402,
+      "written_size": 402
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/QUICKSTART.md",
+      "listed_size": 605,
+      "written_size": 605
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/README.md",
+      "listed_size": 221,
+      "written_size": 221
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/SECURITY.md",
+      "listed_size": 594,
+      "written_size": 594
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/START-HERE.md",
+      "listed_size": 739,
+      "written_size": 739
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/SUPPORT.md",
+      "listed_size": 661,
+      "written_size": 661
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/VERSION",
+      "listed_size": 6,
+      "written_size": 6
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/install.sh",
+      "listed_size": 660,
+      "written_size": 660
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/migrations/001_initial.sql",
+      "listed_size": 223,
+      "written_size": 223
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/requirements.txt",
+      "listed_size": 186,
+      "written_size": 186
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/app.py",
+      "listed_size": 14075,
+      "written_size": 14075
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/core/backup_recovery.py",
+      "listed_size": 11677,
+      "written_size": 11677
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/backups.html",
+      "listed_size": 4823,
+      "written_size": 4823
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/base.html",
+      "listed_size": 7833,
+      "written_size": 7833
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/dashboard.html",
+      "listed_size": 1496,
+      "written_size": 1496
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/list.html",
+      "listed_size": 2656,
+      "written_size": 2656
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/login.html",
+      "listed_size": 850,
+      "written_size": 850
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/setup.html",
+      "listed_size": 1011,
+      "written_size": 1011
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/src/templates/sites.html",
+      "listed_size": 4092,
+      "written_size": 4092
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/start.sh",
+      "listed_size": 798,
+      "written_size": 798
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/status.sh",
+      "listed_size": 424,
+      "written_size": 424
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/stop.sh",
+      "listed_size": 378,
+      "written_size": 378
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/tests/test_backup_recovery.py",
+      "listed_size": 8189,
+      "written_size": 8189
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/09-WEBSITE-BACKUP-RECOVERY/uninstall.sh",
+      "listed_size": 409,
+      "written_size": 409
+    }
+  ],
+  "skipped": []
+}

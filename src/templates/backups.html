@@ -1,0 +1,147 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Backups{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Backups</h1>
+  <a href="{{ url_for('main.sites') }}" class="btn btn-primary">▶ Run New Backup</a>
+</div>
+
+{% if backups %}
+<div class="card" style="padding:0;overflow:hidden;">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Site</th>
+        <th>Size</th>
+        <th>Files</th>
+        <th>Encrypted</th>
+        <th>Integrity</th><th>Restore-tested</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in backups %}
+      <tr>
+        <td style="color:var(--muted);font-size:12px;">#{{ b.id }}</td>
+        <td><strong>{{ b.site.name if b.site else '—' }}</strong></td>
+        <td>{{ b.size_human }}</td>
+        <td style="color:var(--muted);">{{ b.file_count }}</td>
+        <td>
+          {% if b.encrypted %}
+            <span class="badge badge-blue">🔒 Encrypted</span>
+          {% else %}
+            <span class="badge badge-gray">Plain</span>
+          {% endif %}
+        </td>
+        <td>{% if b.is_verified %}<span class="badge badge-green">✓ Verified</span>{% else %}<span class="badge badge-gray">Not tested</span>{% endif %}</td>
+        <td>
+          {% if b.integrity_ok %}
+            <span class="badge badge-green">✓ OK</span>
+          {% else %}
+            <span class="badge badge-red">✗ Failed</span>
+          {% endif %}
+        </td>
+        <td style="font-size:12px;color:var(--muted);">
+          {{ b.created_at.strftime('%Y-%m-%d %H:%M') }}
+        </td>
+        <td style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm"
+                  onclick="verifyBackup({{ b.id }}, this)"
+                  title="Verify SHA-256 integrity">
+            🔍 Verify
+          </button>
+          <button class="btn btn-sm btn-success"
+                  onclick="restoreBackup({{ b.id }}, this)"
+                  title="Restore to a new folder under the data directory">
+            ♻ Restore
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:48px;color:var(--muted);">
+  <div style="font-size:40px;margin-bottom:12px;">💾</div>
+  <p>No backups yet. Add a site and run your first backup.</p>
+  <a href="{{ url_for('main.sites') }}" class="btn btn-primary" style="margin-top:16px;">Go to Sites</a>
+</div>
+{% endif %}
+
+<script>
+function getCsrf() {
+  const m = document.cookie.match(/csrf_token=([^;]+)/);
+  if (m) return m[1];
+  // Fallback: read the token embedded in this page's forms
+  const input = document.querySelector('input[name="csrf_token"]');
+  return input ? input.value : '';
+}
+
+function verifyBackup(backupId, btn) {
+  btn.disabled = true;
+  btn.textContent = '⏳…';
+  fetch('/backups/' + backupId + '/verify', {
+    method: 'POST',
+    headers: { 'X-CSRFToken': getCsrf() },
+    credentials: 'same-origin',
+  })
+  .then(r => r.json())
+  .then(data => {
+    btn.disabled = false;
+    btn.textContent = '🔍 Verify';
+    if (data.ok && data.valid) {
+      showToast('✅ Backup #' + backupId + ' integrity verified — SHA-256 matches.', true);
+      // Update badge in-place
+      const row = btn.closest('tr');
+      const badge = row.querySelector('td:nth-child(7) .badge');
+      if (badge) { badge.className = 'badge badge-green'; badge.textContent = '✓ OK'; }
+    } else {
+      const reason = data.detail ? (data.detail.reason || JSON.stringify(data.detail)) : data.error;
+      showToast('❌ Integrity check FAILED for #' + backupId + ': ' + reason, false);
+      const row = btn.closest('tr');
+      const badge = row.querySelector('td:nth-child(7) .badge');
+      if (badge) { badge.className = 'badge badge-red'; badge.textContent = '✗ Failed'; }
+    }
+  })
+  .catch(err => {
+    btn.disabled = false;
+    btn.textContent = '🔍 Verify';
+    showToast('❌ Error: ' + err, false);
+  });
+}
+
+function restoreBackup(backupId, btn) {
+  if (!confirm('Restore backup #' + backupId + ' to a new folder under the data directory?\n\nThis will extract files to that location.')) return;
+  btn.disabled = true;
+  btn.textContent = '⏳…';
+  fetch('/backups/' + backupId + '/restore', {
+    method: 'POST',
+    headers: { 'X-CSRFToken': getCsrf() },
+    credentials: 'same-origin',
+  })
+  .then(r => r.json())
+  .then(data => {
+    btn.disabled = false;
+    btn.textContent = '♻ Restore';
+    if (data.ok) {
+      showToast('✅ Restored #' + backupId + ' → ' + data.restore_path +
+                ' (' + data.file_count + ' files)', true);
+    } else {
+      showToast('❌ Restore failed: ' + data.error, false);
+    }
+  })
+  .catch(err => {
+    btn.disabled = false;
+    btn.textContent = '♻ Restore';
+    showToast('❌ Error: ' + err, false);
+  });
+}
+</script>
+
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% endblock %}
